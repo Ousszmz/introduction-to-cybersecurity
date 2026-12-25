@@ -1,0 +1,71 @@
+# ====================================================================
+#  Annuaire OpenLDAP de l'école : dc=gi4,dc=lab
+#  Lu UNIQUEMENT au premier démarrage du conteneur openldap.
+#  Comptes de départ (mots de passe hachés en {SSHA}) :
+#    sara / Sara#2026 (etudiant)     karim / Karim#2026 (enseignant)
+#    nadia / Nadia#2026 (admin)      invite / Invite#2026 (aucun groupe)
+#  alice et bob seront ajoutés par vous pendant le lab.
+# ====================================================================
+
+dn: ou=people,dc=gi4,dc=lab
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=gi4,dc=lab
+objectClass: organizationalUnit
+ou: groups
+
+dn: uid=sara,ou=people,dc=gi4,dc=lab
+objectClass: inetOrgPerson
+uid: sara
+cn: Sara Idrissi
+givenName: Sara
+sn: Idrissi
+mail: sara@gi4.lab
+title: Etudiante GI4
+userPassword: {SSHA}NQLL7CrZfcFK1AX23Es97SCXJzLvQsf5LJ/6lA==
+
+dn: uid=karim,ou=people,dc=gi4,dc=lab
+objectClass: inetOrgPerson
+uid: karim
+cn: Karim Alaoui
+givenName: Karim
+sn: Alaoui
+mail: karim@gi4.lab
+title: Enseignant
+userPassword: {SSHA}PNM1hxaHHGAJ94FYPLnJ0KC7AX7lm9HLcBsWRA==
+
+dn: uid=nadia,ou=people,dc=gi4,dc=lab
+objectClass: inetOrgPerson
+uid: nadia
+cn: Nadia Bennani
+givenName: Nadia
+sn: Bennani
+mail: nadia@gi4.lab
+title: Administratrice SI
+userPassword: {SSHA}yjq6ppzxXBkhxVldM/t7sbTR2MvwK5xUQNR0og==
+
+dn: uid=invite,ou=people,dc=gi4,dc=lab
+objectClass: inetOrgPerson
+uid: invite
+cn: Compte Invite
+givenName: Compte
+sn: Invite
+mail: invite@gi4.lab
+title: Visiteur (aucun groupe)
+userPassword: {SSHA}Xsn7m6jG0f/67+gTws+3sWkzsyjm5vy73WZE8A==
+
+dn: cn=etudiant,ou=groups,dc=gi4,dc=lab
+objectClass: groupOfNames
+cn: etudiant
+member: uid=sara,ou=people,dc=gi4,dc=lab
+
+dn: cn=enseignant,ou=groups,dc=gi4,dc=lab
+objectClass: groupOfNames
+cn: enseignant
+member: uid=karim,ou=people,dc=gi4,dc=lab
+
+dn: cn=admin,ou=groups,dc=gi4,dc=lab
+objectClass: groupOfNames
+cn: admin
+member: uid=nadia,ou=people,dc=gi4,dc=lab

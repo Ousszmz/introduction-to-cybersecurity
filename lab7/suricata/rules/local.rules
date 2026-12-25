@@ -1,0 +1,3 @@
+alert http any any -> $HOME_NET any (msg:"LAB7 Mot de passe HTTP envoye en clair"; flow:to_server,established; http.method; content:"POST"; http.request_body; content:"password="; classtype:policy-violation; sid:1000001; rev:1;)
+alert tcp $HOME_NET 23 -> any any (msg:"LAB7 Connexion Telnet : identifiants en clair"; flow:from_server,established; content:"Password:"; classtype:policy-violation; sid:1000002; rev:1;)
+alert tcp any any -> $HOME_NET 80 (msg:"LAB7 SYN flood vers le serveur web"; flags:S; flow:stateless; threshold:type both, track by_dst, count 200, seconds 1; classtype:attempted-dos; sid:1000003; rev:1;)

@@ -1,0 +1,6 @@
+# Pas de listing de répertoire
+Options -Indexes
+# Interdire l'exécution (et même l'accès) à tout script dans uploads
+<FilesMatch "\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>

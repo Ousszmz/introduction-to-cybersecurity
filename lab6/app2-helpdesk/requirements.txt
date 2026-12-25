@@ -1,0 +1,6 @@
+flask==3.1.*
+gunicorn==23.*
+pymysql==1.1.*
+cryptography>=42      # requis par PyMySQL pour l'authentification caching_sha2_password de MySQL 8
+requests==2.32.*
+pyjwt[crypto]==2.10.*

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+{# Page pédagogique : ne JAMAIS exposer les jetons ainsi dans une application réelle. #}
+{% for label, header, payload in tokens %}
+<div class="card">
+  <h3>{{ label }}</h3>
+  <p class="muted">En-tête</p><pre>{{ header }}</pre>
+  <p class="muted">Charge utile (claims)</p><pre>{{ payload }}</pre>
+</div>
+{% endfor %}
+{% endblock %}

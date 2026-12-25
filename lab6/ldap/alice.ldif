@@ -1,0 +1,9 @@
+# Nouvel utilisateur : alice (le mot de passe sera défini ensuite avec ldappasswd)
+dn: uid=alice,ou=people,dc=gi4,dc=lab
+objectClass: inetOrgPerson
+uid: alice
+cn: Alice Martin
+givenName: Alice
+sn: Martin
+mail: alice@gi4.lab
+title: Etudiante GI4

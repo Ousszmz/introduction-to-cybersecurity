@@ -1,0 +1,121 @@
+# =====================================================================
+#  LAB IAM - ÉTAPE 1 : trois applications, trois silos d'identités
+#  Chaque application gère SES utilisateurs dans SA base MySQL.
+# =====================================================================
+name: lab-iam
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+    volumes:
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  adminer:                       # Pour observer les 3 tables "users"
+    image: adminer:latest
+    ports: ["8088:8080"]
+    environment:
+      ADMINER_DEFAULT_SERVER: mysql
+    depends_on: [mysql]
+
+    # ---- AJOUT ÉTAPE 2 : fournisseur d'identité ----------------------
+  
+    # ---- AJOUT ÉTAPE 3 : annuaire LDAP ---------------------------------
+  
+  openldap:
+    image: osixia/openldap:1.5.0
+    platform: linux/amd64            # image Intel uniquement (émulée sur Mac Apple Silicon)
+    command: --copy-service
+    environment:
+      LDAP_ORGANISATION: "Ecole GI"
+      LDAP_DOMAIN: gi4.lab           # => base dc=gi4,dc=lab
+      LDAP_ADMIN_PASSWORD: adminldap
+      LDAP_READONLY_USER: "true"     # crée cn=readonly,dc=gi4,dc=lab
+      LDAP_READONLY_USER_USERNAME: readonly
+      LDAP_READONLY_USER_PASSWORD: readonlypass
+      LDAP_TLS: "false"
+    ports: ["10389:389"]
+    volumes:
+      - ./ldap/bootstrap.ldif:/container/service/slapd/assets/config/bootstrap/ldif/custom/50-gi4.ldif:ro
+      - ldap_data:/var/lib/ldap
+      - ldap_config:/etc/ldap/slapd.d
+
+  phpldapadmin:
+    image: osixia/phpldapadmin:0.9.0
+    platform: linux/amd64
+    environment:
+      PHPLDAPADMIN_LDAP_HOSTS: openldap
+      PHPLDAPADMIN_HTTPS: "false"
+    ports: ["8090:80"]
+    depends_on: [openldap]
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: http://localhost:8080         # URL vue par le navigateur
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"    # les applis peuvent appeler http://keycloak:8080
+    ports: ["8080:8080"]
+    volumes:
+      - kc_data:/opt/keycloak/data
+
+  app1-biblio:                   # BiblioGI - PHP
+    build: ./app1-biblio
+    ports: ["8081:80"]
+    environment:
+      DB_HOST: mysql
+      DB_NAME: biblio
+      DB_USER: biblio_user
+      DB_PASS: biblio_pass
+      APP_URL: http://localhost:8081
+      KC_PUBLIC_URL: http://localhost:8080       # utilisée par le NAVIGATEUR
+      KC_INTERNAL_URL: http://keycloak:8080      # utilisée par le SERVEUR PHP
+      KC_REALM: gi4-lab
+      OIDC_CLIENT_ID: biblio
+      OIDC_CLIENT_SECRET: ${BIBLIO_CLIENT_SECRET}
+    depends_on:
+      mysql: { condition: service_healthy }
+
+  app2-helpdesk:                 # HelpDesk - Python / Flask
+    build: ./app2-helpdesk
+    ports: ["8082:5000"]
+    environment:
+      DB_HOST: mysql
+      DB_NAME: helpdesk
+      DB_USER: helpdesk_user
+      DB_PASS: helpdesk_pass
+      FLASK_SECRET: change-me-helpdesk-e1
+      APP_URL: http://localhost:8082
+      KC_PUBLIC_URL: http://localhost:8080
+      KC_INTERNAL_URL: http://keycloak:8080
+      KC_REALM: gi4-lab
+      OIDC_CLIENT_ID: helpdesk
+      OIDC_CLIENT_SECRET: ${HELPDESK_CLIENT_SECRET}
+    depends_on:
+      mysql: { condition: service_healthy }
+
+  app3-intra:                    # IntraGI - PHP
+    build: ./app3-intra
+    ports: ["8083:80"]
+    environment:
+      DB_HOST: mysql
+      DB_NAME: intragi
+      DB_USER: intragi_user
+      DB_PASS: intragi_pass
+    depends_on:
+      mysql: { condition: service_healthy }
+
+volumes:
+  mysql_data:
+  kc_data:
+  ldap_data:                     # AJOUT ÉTAPE 3
+  ldap_config:                   # AJOUT ÉTAPE 3

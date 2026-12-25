@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card">
+  <h2>Profils connus du HelpDesk</h2>
+  <div class="alert ok">Les comptes et les rôles sont désormais gérés dans
+    <a href="http://localhost:8080/admin/master/console/#/gi4-lab/users" target="_blank" rel="noopener">la console Keycloak</a>.
+    Les booléens <code>is_admin</code> / <code>is_staff</code> sont recalculés à chaque connexion à partir des rôles du jeton.</div>
+  <table>
+    <tr><th>#</th><th>Login</th><th>Nom</th><th>sub (Keycloak)</th><th>Admin</th><th>Support</th><th>Créé le</th></tr>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.id }}</td><td>{{ u.login }}</td><td>{{ u.full_name }}</td><td><code style="font-size:.75em">{{ u.sub }}</code></td>
+      <td>{{ '✅' if u.is_admin else '-' }}</td><td>{{ '✅' if u.is_staff else '-' }}</td>
+      <td class="muted">{{ u.created_at }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

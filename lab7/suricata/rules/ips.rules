@@ -1,0 +1,1 @@
+drop tcp any any -> $HOME_NET 80 (msg:"LAB7 IPS : trop de SYN depuis la meme source, bloque"; flags:S; flow:stateless; detection_filter:track by_src, count 30, seconds 60; classtype:attempted-dos; sid:2000001; rev:1;)

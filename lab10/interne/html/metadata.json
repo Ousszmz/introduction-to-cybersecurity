@@ -1,0 +1,8 @@
+{
+  "instance": "shoplab-interne",
+  "role": "backend-admin",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.interne.DEMO",
+  "db_host": "db",
+  "db_user": "root",
+  "db_password": "rootpass"
+}

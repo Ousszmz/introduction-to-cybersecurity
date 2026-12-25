@@ -1,23 +1,34 @@
 # Introduction to Cybersecurity
 
-Labs du module *Introduction à la Sécurité des Systèmes* (GI2, ENSA Khouribga), avec mes comptes rendus.
+Travaux pratiques du module **Introduction à la Sécurité des Systèmes** (GI2, ENSA Khouribga — Pr. Mohammed Nasri), avec les environnements de lab et mes comptes rendus.
 
-Chaque dossier porte le numéro du lab et contient l'énoncé (`labN.md`) et mon rapport (`rapport_labN.pdf`).
+Chaque dossier `labN/` contient :
+- l'énoncé `labN.md` ;
+- l'environnement du lab (Docker / code source) quand il existe ;
+- un dossier `rapport/` avec mon compte rendu (PDF et/ou captures).
 
-| Lab | Sujet | Énoncé | Rapport |
+## Labs
+
+| Lab | Sujet | Environnement | Compte rendu |
 |---|---|---|---|
-| 1 | Modèles Bell-LaPadula et Biba | [lab1.md](1/lab1.md) | [PDF](1/rapport_lab1.pdf) |
-| 2 | Contrôle d'accès : DAC, MAC, RBAC, ABAC | [lab2.md](2/lab2.md) | [PDF](2/rapport_lab2.pdf) (exercices 1 et 3) |
-| 3 | Préparation de l'environnement Kali / Metasploitable 2 | [lab3.md](3/lab3.md) | — |
-| 4 | Audit, exploitation et durcissement d'un serveur Linux | [lab4.md](4/lab4.md) | — |
-| 5 | Stockage des mots de passe et cassage hors ligne | [lab5.md](5/lab5.md) | [PDF](5/rapport_lab5.pdf) (parties 1 et 2, jusqu'à l'exercice 2.1) |
-| 6 | IAM : du silo d'identités au SSO (Keycloak, LDAP) | [lab6.md](6/lab6.md) | [PDF](6/rapport_lab6.pdf) |
-| 7 | Attaques réseau et défenses (ARP, SYN flood, IDS/IPS, VPN) | [lab7.md](7/lab7.md) | [PDF](7/rapport_lab7.pdf) (voir la note) |
-| 9 | Injection : Hack & Fix | [lab9.md](9/lab9.md) | [PDF](9/rapport_lab9.pdf) |
-| 10 | OWASP Top 10 | [lab10.md](10/lab10.md) | [PDF](10/rapport_lab10.pdf) |
+| [lab1](lab1/) | Modèles Bell-LaPadula et Biba | PHP/MySQL (Docker) | [PDF](lab1/rapport/rapport_lab1.pdf) |
+| [lab2](lab2/) | Contrôle d'accès : DAC, MAC, RBAC, ABAC | PHP/MySQL (Docker) | [PDF](lab2/rapport/rapport_lab2.pdf) — exercices 1 et 3 |
+| [lab3](lab3/) | Préparation Kali / Metasploitable 2 | VirtualBox (hors dépôt) | — |
+| [lab4](lab4/) | Audit, exploitation et durcissement Linux | VirtualBox (hors dépôt) | captures (nmap, ifconfig) |
+| [lab5](lab5/) | Stockage des mots de passe et cassage hors ligne | Kali / Hashcat (hors dépôt) | [PDF](lab5/rapport/rapport_lab5.pdf) — parties 1 et 2 |
+| [lab6](lab6/) | IAM : du silo au SSO (Keycloak, OpenLDAP) | Docker Compose | [PDF](lab6/rapport/rapport_lab6.pdf) + captures |
+| [lab7](lab7/) | Attaques réseau et défenses (ARP, SYN flood, IDS/IPS, VPN) | Docker Compose | [PDF](lab7/rapport/rapport_lab7.pdf) — voir la note |
+| [lab9](lab9/) | Injection — Hack & Fix (ShopLab) | Docker Compose | [PDF](lab9/rapport/rapport_lab9.pdf) + captures |
+| [lab10](lab10/) | OWASP Top 10 (ShopLab) | Docker Compose | [RAPPORT.md](lab10/rapport/RAPPORT.md) + [PDF](lab10/rapport/rapport_lab10.pdf) + captures |
 
-**Note sur le lab 7 :** les sorties des étapes 2.1.3 à 2.6.3 reproduisent les résultats attendus de l'énoncé ; ce ne sont pas des captures d'exécution.
+> Le lab 8 n'existe pas dans le programme.
 
-Les énoncés sont l'œuvre du Pr. Mohammed Nasri : [nasri-lab/introduction-cybersecurity](https://github.com/nasri-lab/introduction-cybersecurity). Le numéro 8 n'existe pas dans ce dépôt.
+## Note sur le lab 7
 
-Tous les labs s'exécutent en local, sur des machines virtuelles ou des conteneurs volontairement vulnérables.
+Les sorties des étapes 2.1.3 à 2.6.3 de la version actuelle du rapport reproduisent les résultats attendus de l'énoncé ; ce ne sont pas encore des captures d'exécution. Une reprise réelle est en cours.
+
+## Avertissement
+
+Ces environnements sont **volontairement vulnérables** et contiennent des identifiants de démonstration faibles (ex. `root`, `adminldap`, hash MD5, « secrets » factices pour les exercices SSRF). Ils servent uniquement à l'apprentissage et ne doivent être exécutés **qu'en local**, jamais exposés sur Internet.
+
+Les énoncés et les environnements sont l'œuvre du Pr. Mohammed Nasri : [nasri-lab/introduction-cybersecurity](https://github.com/nasri-lab/introduction-cybersecurity).

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HelpDesk</title>
+<style>
+ :root{--c:#c2410c} *{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#fff7ed;color:#1f2937}
+ header{background:var(--c);color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+ header a{color:#fff;margin-left:14px;text-decoration:none;font-weight:500} header .brand{font-size:1.3em;font-weight:700}
+ main{max-width:920px;margin:24px auto;padding:0 16px} .card{background:#fff;border-radius:10px;padding:20px;box-shadow:0 1px 3px #0002;margin-bottom:18px}
+ table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:8px;border-bottom:1px solid #e5e7eb;vertical-align:top} th{background:#f9fafb}
+ input,select,button,textarea{font:inherit;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px}
+ button,.btn{background:var(--c);color:#fff;border:0;cursor:pointer;padding:8px 14px;border-radius:6px;text-decoration:none;display:inline-block}
+ button.danger{background:#b91c1c} .badge{padding:2px 8px;border-radius:99px;font-size:.8em;background:#ffedd5;color:#9a3412}
+ .alert{padding:10px 14px;border-radius:6px;margin-bottom:14px} .ok{background:#dcfce7;color:#166534} .err{background:#fee2e2;color:#991b1b}
+ form.stack{display:grid;gap:10px;max-width:420px} .muted{color:#6b7280;font-size:.9em} pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:.85em}
+</style></head><body>
+<header><span class="brand">🎫 HelpDesk</span><nav>
+  {% if user %}
+    <a href="{{ url_for('index') }}">Mes tickets</a>
+    {% if user.is_admin %}<a href="{{ url_for('admin_users') }}">Utilisateurs</a>{% endif %}
+    <a href="{{ url_for('token') }}">Mon jeton</a>
+    <a href="{{ url_for('logout') }}">Déconnexion ({{ user.login }})</a>
+  {% else %}
+      <a href="{{ url_for('login') }}">Connexion</a>
+  {% endif %}
+</nav></header>
+<main>
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="alert {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% block body %}<div class="card"><p>{{ content }}</p></div>{% endblock %}
+  <p class="muted">Lab IAM - Application 2/3 - authentification <b>locale</b> (base <code>helpdesk.users</code>)</p>
+</main></body></html>

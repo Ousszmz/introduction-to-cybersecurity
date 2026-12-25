@@ -1,0 +1,5 @@
+# Ajout d'alice comme membre du groupe etudiant
+dn: cn=etudiant,ou=groups,dc=gi4,dc=lab
+changetype: modify
+add: member
+member: uid=alice,ou=people,dc=gi4,dc=lab
