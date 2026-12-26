@@ -63,7 +63,7 @@ Le service `interne` n'est pas exposé à mon navigateur, mais **le serveur** va
 ![SSRF — secret.txt interne](captures/e4_ssrf_secret.png)
 ![SSRF — metadata.json interne](captures/e4_ssrf_metadata.png)
 
-**Preuve serveur :** fuite de `admin_interne : S3rv1ce-Interne-2026!`, `cle_api : sk_live_9f2b…`, et dans le JSON `db_password : rootpass`.
+**Preuve serveur :** fuite de `admin_interne : S3rv1ce-Interne-2026!`, `cle_api : sk_demo_FACTICE…`, et dans le JSON `db_password : rootpass`.
 **Pourquoi :** `file_get_contents($url)` suit n'importe quelle URL, y compris les adresses internes.
 
 ---
