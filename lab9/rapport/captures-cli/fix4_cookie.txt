@@ -1,0 +1,3 @@
+En-têtes (appli corrigée) :
+Set-Cookie: PHPSESSID=0350ab493bd53f903a0dc91e946ee3aa; path=/; HttpOnly; SameSite=Lax
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'

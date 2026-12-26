@@ -1,0 +1,3 @@
+Set-Cookie (appli vulnerable) :
+Set-Cookie: PHPSESSID=c40b7a7c524421d2fc587009fe411ab5; path=/
+=> pas d'attribut HttpOnly : document.cookie lisible en JS

@@ -1,0 +1,2 @@
+livre d'or (corrigé) : message rendu ->
+&lt;script&gt;alert(1)&lt;/script&gt;

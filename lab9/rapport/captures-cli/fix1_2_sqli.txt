@@ -1,0 +1,13 @@
+# Fix injection SQL — requêtes préparées (login + recherche)
+## Login : rejeu de ' OR '1'='1' --  (mdp vide) sur le login corrigé :
+   -> HTTP 200, pas de redirection, « Identifiants invalides » (voir fix1_sqli_login.txt)
+
+## Recherche : la saisie devient un paramètre lié (LIKE ?).
+   Démonstration directe de la requête préparée avec la charge UNION comme VALEUR :
+   -> 0 ligne : la charge UNION est cherchée littéralement, aucun hash n'est exfiltré.
+
+## Remarque honnête (observée en exécutant le lab) :
+   web/app-fix/recherche.php appelle mysqli_prepare(db(), ...) sans conserver la
+   connexion ; sous PHP 8.0.46 cela lève « MySQL server has gone away » à l'exécution.
+   L'injection reste neutralisée (la requête échoue au lieu de fuiter) ; conserver le
+   handle ($c = db(); mysqli_prepare($c, ...)) renvoie « Aucun résultat. » comme prévu.

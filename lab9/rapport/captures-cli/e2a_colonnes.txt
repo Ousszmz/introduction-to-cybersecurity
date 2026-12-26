@@ -1,0 +1,4 @@
+q = clavier' ORDER BY 2 --   =>
+  lignes contenant Clavier: 0
+q = clavier' ORDER BY 3 --   =>
+Unknown column '3' in 'order clause' in /var/www/html/recherche.php:16

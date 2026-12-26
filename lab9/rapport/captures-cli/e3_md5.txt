@@ -1,0 +1,7 @@
+# Cassage hors ligne : MD5(dictionnaire) comparé aux hash exfiltrés (étape 2b)
+admin  5f4dcc3b… -> password
+alice  23206deb… -> soleil
+bob    ab4f63f9… -> azerty
+carla  0d107d09… -> letmein
+david  e10adc39… -> 123456
+# MD5 non salé = fonction rapide + pas de sel -> cassage quasi instantané au dictionnaire

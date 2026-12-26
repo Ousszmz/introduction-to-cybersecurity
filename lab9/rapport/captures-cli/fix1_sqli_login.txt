@@ -1,0 +1,3 @@
+rejeu: username = ' OR '1'='1' --  (mdp vide)  ->
+HTTP 200 (pas de redirection)
+Identifiants invalides

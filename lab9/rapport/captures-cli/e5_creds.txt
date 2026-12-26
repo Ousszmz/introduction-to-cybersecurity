@@ -1,0 +1,3 @@
+cible = 127.0.0.1 ; cat /var/www/html/inc.php   (identifiants DB de l'appli)
+    $c = @mysqli_connect(&#039;db&#039;, &#039;webapp&#039;, &#039;webapp123&#039;, &#039;app&#039;);
+        die(&#039;Erreur de connexion à la base : &#039; . mysqli_connect_error());

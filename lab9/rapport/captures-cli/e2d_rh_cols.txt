@@ -1,0 +1,8 @@
+q = ... information_schema.columns WHERE table_schema='rh' AND table_name='employes' -- 
+    NomDescription	          id
+int	          nom
+varchar	          poste
+varchar	          cin
+varchar	          rib
+varchar	          salaire
+decimal	

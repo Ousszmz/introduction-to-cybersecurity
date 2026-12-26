@@ -1,0 +1,4 @@
+# Après fix-droits.sql — rejeu de l'UNION cross-base sur la recherche ENCORE vulnérable :
+q = zzz' UNION SELECT nom, rib FROM rh.employes -- 
+SELECT command denied to user 'webapp'@'172.20.0.4' for table 'employes' in /var/www/html/recherche.php:16
+# (app.utilisateurs reste lisible, mais rh est désormais hors de portée du compte webapp)

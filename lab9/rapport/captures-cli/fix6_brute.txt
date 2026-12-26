@@ -1,0 +1,2 @@
+# rejeu brute force login (après fix) :
+[!] Bloqué sur 'azerty' (protection active) — brute force stoppé.

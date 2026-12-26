@@ -1,0 +1,2 @@
+rejeu: cible = 127.0.0.1 ; cat /etc/passwd  ->
+Cible invalide : saisissez une adresse IP ou un nom d&#039;hôte

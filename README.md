@@ -18,7 +18,7 @@ Chaque dossier `labN/` contient :
 | [lab5](lab5/) | Stockage des mots de passe et cassage hors ligne | Kali / Hashcat (hors dépôt) | [PDF](lab5/rapport/rapport_lab5.pdf) — parties 1 et 2 |
 | [lab6](lab6/) | IAM : du silo au SSO (Keycloak, OpenLDAP) | Docker Compose | [PDF](lab6/rapport/rapport_lab6.pdf) + captures |
 | [lab7](lab7/) | Attaques réseau et défenses (ARP, SYN flood, IDS/IPS, VPN) | Docker Compose | [RAPPORT.md](lab7/rapport/RAPPORT.md) + captures — voir la note |
-| [lab9](lab9/) | Injection — Hack & Fix (ShopLab) | Docker Compose | [PDF](lab9/rapport/rapport_lab9.pdf) + captures |
+| [lab9](lab9/) | Injection — Hack & Fix (ShopLab) | Docker Compose | [RAPPORT.md](lab9/rapport/RAPPORT.md) + captures |
 | [lab10](lab10/) | OWASP Top 10 (ShopLab) | Docker Compose | [RAPPORT.md](lab10/rapport/RAPPORT.md) + [PDF](lab10/rapport/rapport_lab10.pdf) + captures |
 
 

