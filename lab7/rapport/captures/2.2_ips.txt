@@ -1,0 +1,8 @@
+$ serveur# iptables -S | grep NFQUEUE
+-A INPUT -p tcp -j NFQUEUE --queue-num 0
+-A OUTPUT -p tcp -j NFQUEUE --queue-num 0
+# pendant le SYN flood, IPS Suricata en coupure (NFQUEUE 0)
+serveur backlog SYN-RECV : 0
+$ victime# curl --max-time 5 http://10.10.0.10/
+HTTP 200 en 0.010257s
+# paquets SYN flood bloques (Drop sid 2000001) : 10253

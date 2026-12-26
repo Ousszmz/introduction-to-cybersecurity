@@ -17,7 +17,7 @@ Chaque dossier `labN/` contient :
 | [lab4](lab4/) | Audit, exploitation et durcissement Linux | VirtualBox (hors dépôt) | captures (nmap, ifconfig) |
 | [lab5](lab5/) | Stockage des mots de passe et cassage hors ligne | Kali / Hashcat (hors dépôt) | [PDF](lab5/rapport/rapport_lab5.pdf) — parties 1 et 2 |
 | [lab6](lab6/) | IAM : du silo au SSO (Keycloak, OpenLDAP) | Docker Compose | [PDF](lab6/rapport/rapport_lab6.pdf) + captures |
-| [lab7](lab7/) | Attaques réseau et défenses (ARP, SYN flood, IDS/IPS, VPN) | Docker Compose | [PDF](lab7/rapport/rapport_lab7.pdf) — voir la note |
+| [lab7](lab7/) | Attaques réseau et défenses (ARP, SYN flood, IDS/IPS, VPN) | Docker Compose | [RAPPORT.md](lab7/rapport/RAPPORT.md) + captures — voir la note |
 | [lab9](lab9/) | Injection — Hack & Fix (ShopLab) | Docker Compose | [PDF](lab9/rapport/rapport_lab9.pdf) + captures |
 | [lab10](lab10/) | OWASP Top 10 (ShopLab) | Docker Compose | [RAPPORT.md](lab10/rapport/RAPPORT.md) + [PDF](lab10/rapport/rapport_lab10.pdf) + captures |
 
@@ -25,7 +25,7 @@ Chaque dossier `labN/` contient :
 
 ## Note sur le lab 7
 
-Les sorties des étapes 2.1.3 à 2.6.3 de la version actuelle du rapport reproduisent les résultats attendus de l'énoncé ; ce ne sont pas encore des captures d'exécution. Une reprise réelle est en cours.
+Le rapport [`lab7/rapport/RAPPORT.md`](lab7/rapport/RAPPORT.md) a été refait à partir d'une **exécution réelle** de l'environnement (`docker compose up`) : toutes les sorties (sniffing, MITM ARP, SYN flood, IDS/IPS Suricata, SYN cookies) et le fichier [`captures/sniffing.pcap`](lab7/captures/sniffing.pcap) sont des captures authentiques, également conservées en brut dans [`rapport/captures/`](lab7/rapport/captures/). Les étapes de durcissement 2.4 (TLS/SSH), 2.5 (WireGuard) et 2.6 (pare-feu) n'ont **pas** été rejouées (elles demandent de modifier le serveur au-delà de l'environnement fourni) ; aucune capture n'a été fabriquée pour elles. L'ancien PDF, dont les captures reproduisaient les sorties attendues de l'énoncé, a été retiré.
 
 ## Avertissement
 

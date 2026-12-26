@@ -1,0 +1,2 @@
+$ docker compose exec victime ip neigh
+10.10.0.10 dev eth0 lladdr 3e:59:6d:ec:d2:26 REACHABLE 

@@ -1,0 +1,9 @@
+$ serveur# sysctl net.ipv4.tcp_syncookies   (corrige : =1)
+net.ipv4.tcp_syncookies = 1
+# pendant hping3 -S --flood
+serveur backlog SYN-RECV : 129
+TcpExtSyncookiesSent            114683             0.0
+TcpExtSyncookiesRecv            2                  0.0
+$ victime# curl --max-time 5 http://10.10.0.10/
+HTTP 200 en 0.001274s
+# SYN cookies actives : plus de stockage des connexions semi-ouvertes, service disponible malgre le flood

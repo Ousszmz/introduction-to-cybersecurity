@@ -1,0 +1,5 @@
+$ sonde# tshark -i br-lab -Y arp.duplicate-address-detected -n   (8 s)
+    2 0.000147998 b2:2b:ac:cf:bb:dd → 3e:59:6d:ec:d2:26 ARP 42 10.10.0.20 is at b2:2b:ac:cf:bb:dd (duplicate use of 10.10.0.10 detected!)
+    4 2.000612761 b2:2b:ac:cf:bb:dd → 3e:59:6d:ec:d2:26 ARP 42 10.10.0.20 is at b2:2b:ac:cf:bb:dd (duplicate use of 10.10.0.10 detected!)
+  101 4.001616320 b2:2b:ac:cf:bb:dd → 3e:59:6d:ec:d2:26 ARP 42 10.10.0.20 is at b2:2b:ac:cf:bb:dd (duplicate use of 10.10.0.10 detected!)
+  102 4.294253593 3e:59:6d:ec:d2:26 → b2:2b:ac:cf:bb:dd ARP 42 Who has 10.10.0.66? Tell 10.10.0.10 (duplicate use of 10.10.0.10 detected!)

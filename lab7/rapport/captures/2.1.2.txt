@@ -1,0 +1,6 @@
+$ ids# tail -f /var/log/suricata/fast.log   (trafic normal de la victime)
+12/26/2026-00:00:18.595903  [**] [1:1000001:1] LAB7 Mot de passe HTTP envoye en clair [**] [Classification: Potential Corporate Privacy Violation] [Priority: 1] {TCP} 10.10.0.20:46574 -> 10.10.0.10:80
+12/26/2026-00:00:18.647787  [**] [1:1000002:1] LAB7 Connexion Telnet : identifiants en clair [**] [Classification: Potential Corporate Privacy Violation] [Priority: 1] {TCP} 10.10.0.10:23 -> 10.10.0.20:54096
+12/26/2026-00:00:26.650726  [**] [1:1000001:1] LAB7 Mot de passe HTTP envoye en clair [**] [Classification: Potential Corporate Privacy Violation] [Priority: 1] {TCP} 10.10.0.20:60162 -> 10.10.0.10:80
+12/26/2026-00:00:26.696618  [**] [1:1000002:1] LAB7 Connexion Telnet : identifiants en clair [**] [Classification: Potential Corporate Privacy Violation] [Priority: 1] {TCP} 10.10.0.10:23 -> 10.10.0.20:45214
+# Suricata detecte les identifiants HTTP (sid 1000001) et Telnet (sid 1000002) en clair

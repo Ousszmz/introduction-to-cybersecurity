@@ -1,0 +1,10 @@
+$ sonde# tcpdump -i br-lab -A -n "tcp port 80"   (fenetre 18 s)
+23:55:15.799667 IP 10.10.0.20.35306 > 10.10.0.10.80: Flags [P.], seq 1:190, ack 1, win 63, options [nop,nop,TS val 1648271751 ecr 2733549642], length 189: HTTP: POST /login HTTP/1.1
+b>.....JPOST /login HTTP/1.1
+b>.....Juser=alice&password=Ete2026%21
+Set-Cookie: session=1267fe9665f9f0f9; Path=/
+Cookie: session=1267fe9665f9f0f9
+23:55:23.846692 IP 10.10.0.20.44398 > 10.10.0.10.80: Flags [P.], seq 1:190, ack 1, win 63, options [nop,nop,TS val 708759760 ecr 3866829355], length 189: HTTP: POST /login HTTP/1.1
+*>...{"+POST /login HTTP/1.1
+*>...{"+user=alice&password=Ete2026%21
+

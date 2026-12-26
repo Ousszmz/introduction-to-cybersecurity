@@ -1,0 +1,5 @@
+$ ids# fast.log pendant le SYN flood
+12/26/2026-00:00:45.876007  [**] [1:1000003:1] LAB7 SYN flood vers le serveur web [**] [Classification: Attempted Denial of Service] [Priority: 2] {TCP} 10.10.0.99:1314 -> 10.10.0.10:80
+12/26/2026-00:00:46.871293  [**] [1:1000003:1] LAB7 SYN flood vers le serveur web [**] [Classification: Attempted Denial of Service] [Priority: 2] {TCP} 10.10.0.99:19364 -> 10.10.0.10:80
+12/26/2026-00:00:47.871557  [**] [1:1000003:1] LAB7 SYN flood vers le serveur web [**] [Classification: Attempted Denial of Service] [Priority: 2] {TCP} 10.10.0.99:39566 -> 10.10.0.10:80
+# alertes SYN flood (sid 1000003) comptees : 9

@@ -1,0 +1,4 @@
+$ for c in serveur victime attaquant; do docker compose exec $c cat /sys/class/net/eth0/address; done
+serveur    3e:59:6d:ec:d2:26
+victime    d6:26:45:33:a1:31
+attaquant  72:14:04:14:06:40

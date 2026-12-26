@@ -1,0 +1,3 @@
+$ victime# curl -w "%{http_code} en %{time_total}s" http://10.10.0.10/   (trafic normal)
+HTTP 200 en 0.000878s
+serveur backlog SYN-RECV : 0

@@ -1,0 +1,12 @@
+$ sonde# tcpdump -i br-lab -A -n "tcp port 23"   (fenetre 18 s)
+admin
+login:
+admin
+Password:
+R0uteur!26
+show running-config
+hostname R1
+admin
+login:
+admin
+

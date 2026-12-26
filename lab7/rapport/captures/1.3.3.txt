@@ -1,0 +1,8 @@
+# tcp_syncookies=0, tcp_max_syn_backlog=128
+$ serveur# ss -Htan state syn-recv | wc -l   (echantillons pendant hping3 -S --flood)
+  t+2s : 97
+  t+4s : 97
+  t+6s : 97
+  t+8s : 97
+  t+10s : 97
+# le backlog se remplit de connexions semi-ouvertes (SYN-RECV) : ressource epuisee

