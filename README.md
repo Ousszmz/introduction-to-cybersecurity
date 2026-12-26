@@ -21,11 +21,6 @@ Chaque dossier `labN/` contient :
 | [lab9](lab9/) | Injection — Hack & Fix (ShopLab) | Docker Compose | [PDF](lab9/rapport/rapport_lab9.pdf) + captures |
 | [lab10](lab10/) | OWASP Top 10 (ShopLab) | Docker Compose | [RAPPORT.md](lab10/rapport/RAPPORT.md) + [PDF](lab10/rapport/rapport_lab10.pdf) + captures |
 
-> Le lab 8 n'existe pas dans le programme.
-
-## Note sur le lab 7
-
-Le rapport [`lab7/rapport/RAPPORT.md`](lab7/rapport/RAPPORT.md) a été refait à partir d'une **exécution réelle** de l'environnement (`docker compose up`) : toutes les sorties (sniffing, MITM ARP, SYN flood, IDS/IPS Suricata, SYN cookies) et le fichier [`captures/sniffing.pcap`](lab7/captures/sniffing.pcap) sont des captures authentiques, également conservées en brut dans [`rapport/captures/`](lab7/rapport/captures/). Les étapes de durcissement 2.4 (TLS/SSH), 2.5 (WireGuard) et 2.6 (pare-feu) n'ont **pas** été rejouées (elles demandent de modifier le serveur au-delà de l'environnement fourni) ; aucune capture n'a été fabriquée pour elles. L'ancien PDF, dont les captures reproduisaient les sorties attendues de l'énoncé, a été retiré.
 
 ## Avertissement
 
